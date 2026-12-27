@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f8f1e3;
+  --color-cream-2: #f0e4cc;
+  --color-ink: #211711;
+  --color-ink-2: #57453a;
+  --color-tomato: #e14b1f;
+  --color-tomato-deep: #c23a12;
+  --color-basil: #2e4b34;
+  --color-basil-deep: #223a28;
+  --color-butter: #f2b441;
+  --color-aperi: #ee7b30;
+  --color-blush: #f4c9b8;
+
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.7);
+    opacity: 0.45;
+  }
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-tomato);
+  color: var(--color-cream);
+}
+
+/* ---------- Lenis smooth scroll ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+html.is-loading {
+  overflow: hidden;
+}
+
+/* ---------- film grain ---------- */
+.noise {
+  position: fixed;
+  inset: -50%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- custom utilities ---------- */
+@utility arch {
+  border-radius: 12rem 12rem 1.4rem 1.4rem;
+}
+
+@utility shadow-hard {
+  box-shadow: 0.45rem 0.45rem 0 0 var(--color-ink);
+}
+
+@utility shadow-hard-sm {
+  box-shadow: 0.3rem 0.3rem 0 0 var(--color-ink);
+}
+
+@utility shadow-hard-cream {
+  box-shadow: 0.45rem 0.45rem 0 0 var(--color-cream);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility text-stroke-ink {
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  color: transparent;
+}
+
+@utility text-stroke-cream {
+  -webkit-text-stroke: 1.5px var(--color-cream);
+  color: transparent;
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 6%,
+    black 94%,
+    transparent
+  );
+}
+
+/* form fields */
+.field {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 2px solid var(--color-ink);
+  background: var(--color-cream);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.field:focus {
+  border-color: var(--color-tomato);
+  box-shadow: 0.25rem 0.25rem 0 0 var(--color-tomato);
+  transform: translate(-1px, -1px);
+}
+.field-error {
+  border-color: var(--color-tomato-deep);
+  background: #fdeae4;
+}
